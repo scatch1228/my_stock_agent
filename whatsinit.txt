@@ -1,0 +1,10 @@
+| File                        | Role
+| --------------------------- | ----
+| `brokers/base.py`           | `Quote` data class and `BrokerAdapter` interface (the broker-swap layer)
+| `brokers/kiwoom/auth.py`    | Issues the token, caches it on disk, refreshes it 120 seconds before `expires_dt`
+| `brokers/kiwoom/client.py`  | POST client: spaces out calls, retries on 429, raises on non-zero `return_code` even when HTTP is 200
+| `brokers/kiwoom/adapter.py` | Turns a ka10001 response into a `Quote`
+| `brokers/kiwoom/parse.py`   | Converts signed strings like "+70000" and "-1.25" to numbers
+| `db.py`                     | SQLite tables for the watchlist and quotes, raw JSON response stored with each quote
+| `collectors/prices.py`      | Fetches every watchlist stock and carries on if one fails
+| `cli.py`                    | Commands: add, remove, list, collect, latest
